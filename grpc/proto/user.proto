@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package user;
+
+option go_package = "grpc/proto;userpb";
+
+// User creation request
+message CreateUserRequest {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+}
+
+// Simple response/ack
+message CreateUserResponse {
+  string status = 1;
+  string message = 2;
+}
+
+service UserService {
+  // Called by clients to create a user.
+  // The API service will publish the user to Kafka and respond immediately.
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+}
+
+
